@@ -2,89 +2,238 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Sổ Trả Góp" />
   <title>Sổ Trả Góp</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, sans-serif; }
-    body { margin: 0; background: #f2f2f7; color: #1c1c1e; padding-bottom: 60px; }
-    .top { position: sticky; top: 0; background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e5ea; z-index: 10; }
-    .top h1 { margin: 0; font-size: 20px; }
-    .btn-add { background: #007aff; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-size: 15px; font-weight: 700; }
-    .wrap { padding: 12px 14px; max-width: 550px; margin: auto; }
-    .search { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #d1d1d6; font-size: 16px; margin-bottom: 12px; background: #fff; }
-    .card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; border-left: 6px solid #d1d1d6; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    .soon { border-left-color: #ff9500; background: #fffcf5; }
-    .today { border-left-color: #ff3b30; background: #fff5f5; }
-    .done { border-left-color: #34c759; opacity: 0.7; }
-    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .name { font-size: 18px; font-weight: 700; }
-    .tag { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
-    .t-red { background: #ffcdd2; color: #b71c1c; }
-    .t-org { background: #ffe0b2; color: #e65100; }
-    .t-grn { background: #c8e6c9; color: #1b5e20; }
-    .t-gry { background: #e5e5ea; color: #3a3a3c; }
-    .info { font-size: 14.5px; line-height: 1.55; color: #3a3a3c; }
-    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    .b { text-align: center; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; border: none; }
-    .b-call { background: #e8f5e9; color: #1b5e20; }
-    .b-zalo { background: #e3f2fd; color: #0d47a1; }
-    .b-ok { background: #f3e5f5; color: #6a1b9a; }
-    .b-cal { background: #fff3e0; color: #e65100; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 20; overflow-y: auto; padding: 16px; }
-    .box { background: #fff; border-radius: 16px; padding: 16px; max-width: 500px; margin: auto; }
-    .box h2 { margin: 0 0 10px; font-size: 19px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
-    input, select { width: 100%; padding: 11px; border: 1px solid #d1d1d6; border-radius: 10px; font-size: 16px; background: #fff; }
-    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .foot { display: flex; gap: 10px; margin-top: 16px; }
-    .empty { text-align: center; color: #8e8e93; padding: 40px 10px; font-size: 15px; }
+    :root {
+      --primary: #0a66ff;
+      --primary-soft: #eef4ff;
+      --danger: #e53935;
+      --danger-soft: #ffebee;
+      --warn: #f57c00;
+      --warn-soft: #fff3e0;
+      --ok: #2e7d32;
+      --ok-soft: #e8f5e9;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .header h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .btn-add {
+      background: var(--primary); color: #fff; border: none; border-radius: 12px;
+      padding: 10px 16px; font-size: 14px; font-weight: 700;
+      box-shadow: 0 3px 10px rgba(10,102,255,0.25);
+    }
+
+    .wrap { padding: 14px 16px; max-width: 560px; margin: auto; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: var(--card); border-radius: 14px; padding: 12px 10px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+    .stat-num { font-size: 20px; font-weight: 800; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    /* Search & Tabs */
+    .search {
+      width: 100%; height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--border); font-size: 15px; background: var(--card);
+      margin-bottom: 12px; outline: none;
+    }
+    .search:focus { border-color: var(--primary); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px;
+      background: #e9edf3; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: var(--text); color: #fff; }
+
+    /* Customer Card */
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border);
+      border-left: 5px solid #cbd5e1;
+    }
+    .card.soon { border-left-color: var(--warn); }
+    .card.today { border-left-color: var(--danger); }
+    .card.done { border-left-color: var(--ok); opacity: 0.78; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .c-name { font-size: 17px; font-weight: 800; color: var(--text); }
+    .c-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .badge { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 20px; white-space: nowrap; }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-org { background: var(--warn-soft); color: var(--warn); }
+    .b-grn { background: var(--ok-soft); color: var(--ok); }
+    .b-gry { background: #f1f5f9; color: #475569; }
+
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; font-size: 13.5px; color: #374151; padding: 10px 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+    .meta span { color: var(--muted); font-size: 12px; display: block; }
+    .meta strong { font-weight: 700; }
+
+    /* Progress bar */
+    .prog-wrap { margin: 10px 0 12px; }
+    .prog-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .prog-bar { height: 7px; background: #e5e7eb; border-radius: 10px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--primary); border-radius: 10px; }
+    .card.done .prog-fill { background: var(--ok); }
+
+    /* Action Buttons */
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .act {
+      display: flex; align-items: center; justify-content: center; height: 40px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+    }
+    .a-call { background: var(--ok-soft); color: var(--ok); }
+    .a-zalo { background: var(--primary-soft); color: var(--primary); }
+    .a-paid { background: #f3e8ff; color: #7e22ce; }
+    .a-cal { background: var(--warn-soft); color: var(--warn); }
+
+    /* Modal Sheet */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 30; overflow-y: auto; padding: 16px 12px; }
+    .sheet { background: #fff; border-radius: 20px; max-width: 500px; margin: 8px auto; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .sheet-head { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .sheet-close { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; color: var(--muted); font-weight: 700; }
+    .sheet-body { padding: 16px 18px; }
+
+    .sec-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary); margin: 16px 0 10px; }
+    .sec-title:first-child { margin-top: 0; }
+    .field { margin-bottom: 14px; min-width: 0; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .row2 > div { min-width: 0; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    input, select {
+      width: 100%; max-width: 100%; min-width: 0; height: 44px; padding: 0 12px;
+      border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px;
+      background: #f9fafb; color: var(--text); outline: none; -webkit-appearance: none; appearance: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); background: #fff; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+    }
+
+    .sheet-foot { padding: 14px 18px; border-top: 1px solid var(--border); display: flex; gap: 12px; background: #fff; }
+    .btn-f { height: 46px; border-radius: 12px; font-size: 15px; font-weight: 700; border: none; cursor: pointer; }
+    .btn-cancel { flex: 1; background: #f1f5f9; color: #475569; }
+    .btn-del { padding: 0 16px; background: var(--danger-soft); color: var(--danger); display: none; }
+    .btn-save { flex: 1.4; background: var(--primary); color: #fff; }
+    .empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 15px; line-height: 1.6; }
   </style>
 </head>
 <body>
-  <div class="top">
+  <div class="header">
     <h1>Sổ Trả Góp</h1>
     <button class="btn-add" onclick="openForm()">+ Thêm khách</button>
   </div>
 
   <div class="wrap">
-    <input id="q" class="search" placeholder="Tìm tên, số HĐ, SĐT..." oninput="draw()" />
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="st-all">0</div><div class="stat-lbl">Đang góp</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--warn)" id="st-soon">0</div><div class="stat-lbl">Sắp hạn (3N)</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--danger)" id="st-today">0</div><div class="stat-lbl">Hôm nay</div></div>
+    </div>
+
+    <input id="q" class="search" placeholder="Tìm theo tên, số hợp đồng, SĐT..." oninput="draw()" />
+
+    <div class="tabs">
+      <div class="tab active" id="t-all" onclick="setTab('all')">Tất cả</div>
+      <div class="tab" id="t-due" onclick="setTab('due')">Cần nhắc</div>
+      <div class="tab" id="t-done" onclick="setTab('done')">Đã xong</div>
+    </div>
+
     <div id="list"></div>
   </div>
 
   <div class="modal" id="m">
-    <div class="box">
-      <h2 id="mTitle">Thêm khách hàng</h2>
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="mTitle">Thêm khách hàng</h2>
+        <button type="button" class="sheet-close" onclick="closeForm()">×</button>
+      </div>
       <form id="f" onsubmit="save(event)">
-        <input type="hidden" id="cid" />
-        <label>Họ tên *</label><input id="cname" required />
-        <div class="g2">
-          <div><label>Ngày sinh</label><input type="date" id="dob" /></div>
-          <div><label>Số hợp đồng *</label><input id="hd" required /></div>
-        </div>
-        <div class="g2">
-          <div><label>Hình thức</label>
-            <select id="type"><option>Mua góp SP</option><option>Vay tiền mặt</option></select>
+        <div class="sheet-body">
+          <input type="hidden" id="cid" />
+
+          <div class="sec-title">Thông tin khách hàng</div>
+          <div class="field">
+            <label>Họ và tên *</label>
+            <input id="cname" required placeholder="Nhập họ tên khách hàng" />
           </div>
-          <div><label>Sản phẩm / Số tiền</label><input id="sp" placeholder="VD: Tủ lạnh / 15tr" /></div>
+          <div class="field">
+            <label>Ngày tháng năm sinh</label>
+            <input type="date" id="dob" />
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>SĐT người vay *</label>
+              <input type="tel" id="tel" required placeholder="09xxxxxxxx" />
+            </div>
+            <div class="field">
+              <label>SĐT người thân</label>
+              <input type="tel" id="tel2" placeholder="09xxxxxxxx" />
+            </div>
+          </div>
+
+          <div class="sec-title">Chi tiết hợp đồng</div>
+          <div class="field">
+            <label>Số hợp đồng *</label>
+            <input id="hd" required placeholder="VD: DL042948071" />
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Hình thức</label>
+              <select id="type">
+                <option value="Mua góp SP">Mua góp SP</option>
+                <option value="Vay tiền mặt">Vay tiền mặt</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Sản phẩm / Số tiền</label>
+              <input id="sp" placeholder="VD: Tủ lạnh / 100tr" />
+            </div>
+          </div>
+
+          <div class="sec-title">Lịch đóng tiền</div>
+          <div class="field">
+            <label>Ngày mua / vay</label>
+            <input type="date" id="buy" />
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Ngày góp (1-31) *</label>
+              <input type="number" id="day" min="1" max="31" required placeholder="VD: 22" />
+            </div>
+            <div class="field">
+              <label>Tổng số kỳ *</label>
+              <input type="number" id="total" min="1" max="60" required placeholder="VD: 36" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Số kỳ đã đóng</label>
+            <input type="number" id="paid" min="0" value="0" />
+          </div>
         </div>
-        <div class="g2">
-          <div><label>SĐT người vay *</label><input type="tel" id="tel" required /></div>
-          <div><label>SĐT người thân</label><input type="tel" id="tel2" /></div>
-        </div>
-        <div class="g2">
-          <div><label>Ngày mua / vay</label><input type="date" id="buy" /></div>
-          <div><label>Ngày góp hàng tháng *</label><input type="number" id="day" min="1" max="31" required placeholder="1 - 31" /></div>
-        </div>
-        <div class="g2">
-          <div><label>Tổng số kỳ *</label><input type="number" id="total" min="1" max="60" required placeholder="VD: 12" /></div>
-          <div><label>Đã đóng (kỳ)</label><input type="number" id="paid" min="0" value="0" /></div>
-        </div>
-        <div class="foot">
-          <button type="button" class="b" style="flex:1;background:#e5e5ea" onclick="closeForm()">Hủy</button>
-          <button type="button" id="btnDel" class="b" style="background:#ffebee;color:#c62828;display:none" onclick="del()">Xóa</button>
-          <button type="submit" class="b" style="flex:1;background:#007aff;color:#fff">Lưu</button>
+
+        <div class="sheet-foot">
+          <button type="button" class="btn-f btn-cancel" onclick="closeForm()">Hủy</button>
+          <button type="button" id="btnDel" class="btn-f btn-del" onclick="del()">Xóa</button>
+          <button type="submit" class="btn-f btn-save">Lưu thông tin</button>
         </div>
       </form>
     </div>
@@ -94,6 +243,7 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
     const g = id => document.getElementById(id);
     let list = JSON.parse(localStorage.getItem('sogop') || '[]');
+    let tab = 'all';
     const store = () => localStorage.setItem('sogop', JSON.stringify(list));
 
     function daysLeft(d) {
@@ -107,31 +257,63 @@
       return Math.round((next - t) / 86400000);
     }
 
+    function setTab(t) {
+      tab = t;
+      ['all','due','done'].forEach(k => g('t-'+k).classList.toggle('active', k === t));
+      draw();
+    }
+
     function draw() {
       const k = g('q').value.toLowerCase().trim();
-      let arr = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total }));
+      const all = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total }));
+      const active = all.filter(x => !x.ok);
+      g('st-all').innerText = active.length;
+      g('st-soon').innerText = active.filter(x => x.dl > 0 && x.dl <= 3).length;
+      g('st-today').innerText = active.filter(x => x.dl === 0).length;
+
+      let arr = all;
+      if (tab === 'due') arr = active.filter(x => x.dl <= 3);
+      else if (tab === 'done') arr = all.filter(x => x.ok);
       if (k) arr = arr.filter(x => (x.name+x.hd+x.tel+x.tel2).toLowerCase().includes(k));
       arr.sort((a, b) => (a.ok - b.ok) || (a.dl - b.dl));
-      if (!arr.length) return g('list').innerHTML = '<div class="empty">Chưa có khách hàng nào.<br>Bấm "+ Thêm khách" ở góc trên để nhập.</div>';
+
+      if (!arr.length) {
+        g('list').innerHTML = '<div class="empty">Chưa có hợp đồng nào trong mục này.<br>Bấm <b>+ Thêm khách</b> ở góc trên để tạo mới.</div>';
+        return;
+      }
+
       g('list').innerHTML = arr.map(x => {
-        let cls = 'card', tag = `<span class="tag t-gry">Còn ${x.dl} ngày</span>`;
-        if (x.ok) { cls += ' done'; tag = '<span class="tag t-grn">Đã xong</span>'; }
-        else if (x.dl === 0) { cls += ' today'; tag = '<span class="tag t-red">Đóng hôm nay</span>'; }
-        else if (x.dl <= 3) { cls += ' soon'; tag = `<span class="tag t-org">Còn ${x.dl} ngày</span>`; }
+        let cls = 'card', badge = `<span class="badge b-gry">Còn ${x.dl} ngày</span>`;
+        if (x.ok) { cls += ' done'; badge = '<span class="badge b-grn">Đã tất toán</span>'; }
+        else if (x.dl === 0) { cls += ' today'; badge = '<span class="badge b-red">Đóng hôm nay</span>'; }
+        else if (x.dl <= 3) { cls += ' soon'; badge = `<span class="badge b-org">Còn ${x.dl} ngày</span>`; }
+        const pct = Math.min(100, Math.round((+x.paid / Math.max(1, +x.total)) * 100));
+
         return `<div class="${cls}">
           <div onclick="edit('${x.id}')">
-            <div class="head"><div class="name">${x.name}</div>${tag}</div>
-            <div class="info">
-              <b>HĐ:</b> ${x.hd} • ${x.type}: ${x.sp || '—'}<br>
-              <b>Ngày góp:</b> Ngày ${x.day} hàng tháng • <b>Kỳ:</b> ${x.paid}/${x.total}<br>
-              <b>SĐT:</b> ${x.tel} ${x.tel2 ? '• <b>Người thân:</b> ' + x.tel2 : ''}
+            <div class="card-top">
+              <div>
+                <div class="c-name">${x.name}</div>
+                <div class="c-sub">HĐ: ${x.hd} • ${x.type}${x.sp ? ' ('+x.sp+')' : ''}</div>
+              </div>
+              ${badge}
+            </div>
+            <div class="meta">
+              <div><span>Ngày góp hàng tháng</span><strong>Ngày ${x.day}</strong></div>
+              <div><span>SĐT khách</span><strong>${x.tel}</strong></div>
+              ${x.tel2 ? `<div><span>SĐT người thân</span><strong>${x.tel2}</strong></div>` : ''}
+              ${x.buy ? `<div><span>Ngày mua / vay</span><strong>${x.buy}</strong></div>` : ''}
+            </div>
+            <div class="prog-wrap">
+              <div class="prog-top"><span>Tiến độ góp</span><span>${x.paid} / ${x.total} kỳ (${pct}%)</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
             </div>
           </div>
-          <div class="btns">
-            <a class="b b-call" href="tel:${x.tel}">Gọi khách</a>
-            <a class="b b-zalo" href="https://zalo.me/${x.tel}" target="_blank">Nhắn Zalo</a>
-            ${!x.ok ? `<button class="b b-ok" onclick="plus('${x.id}')">Đã đóng (+1 kỳ)</button>` : ''}
-            <button class="b b-cal" onclick="cal('${x.id}')">Nhắc Lịch iPhone</button>
+          <div class="actions">
+            <a class="act a-call" href="tel:${x.tel}">Gọi khách</a>
+            <a class="act a-zalo" href="https://zalo.me/${x.tel}" target="_blank">Nhắn Zalo</a>
+            ${!x.ok ? `<button class="act a-paid" onclick="plus('${x.id}')">Đã đóng (+1 kỳ)</button>` : ''}
+            <button class="act a-cal" onclick="cal('${x.id}')">Lịch nhắc iPhone</button>
           </div>
         </div>`;
       }).join('');
@@ -165,13 +347,13 @@
       g('cid').value = x.id; g('cname').value = x.name; g('dob').value = x.dob; g('hd').value = x.hd;
       g('type').value = x.type; g('sp').value = x.sp; g('tel').value = x.tel; g('tel2').value = x.tel2;
       g('buy').value = x.buy; g('day').value = x.day; g('total').value = x.total; g('paid').value = x.paid;
-      g('mTitle').innerText = 'Sửa / Xóa khách';
+      g('mTitle').innerText = 'Sửa thông tin khách';
       g('btnDel').style.display = 'block';
       g('m').style.display = 'block';
     }
 
     function del() {
-      if (confirm('Xóa khách hàng này?')) {
+      if (confirm('Xóa khách hàng này khỏi danh sách?')) {
         list = list.filter(x => x.id !== g('cid').value);
         store(); closeForm(); draw();
       }
@@ -189,7 +371,7 @@
       if (s < n) s = new Date(n.getFullYear(), n.getMonth() + 1, Math.min(x.day, 28));
       const p = v => String(v).padStart(2, '0');
       const dt = `${s.getFullYear()}${p(s.getMonth()+1)}${p(s.getDate())}T080000`;
-      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Nhắc góp: ${x.name} (${x.hd})\r\nDESCRIPTION:SĐT: ${x.tel} | Người thân: ${x.tel2}\r\nDTSTART:${dt}\r\nRRULE:FREQ=MONTHLY;COUNT=${Math.max(1, x.total - x.paid)}\r\nBEGIN:VALARM\r\nTRIGGER:-P3D\r\nACTION:DISPLAY\r\nDESCRIPTION:Còn 3 ngày đến hạn đóng góp\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Nhắc góp: ${x.name} (${x.hd})\r\nDESCRIPTION:SĐT: ${x.tel} | Người thân: ${x.tel2 || 'Không'}\r\nDTSTART:${dt}\r\nRRULE:FREQ=MONTHLY;COUNT=${Math.max(1, x.total - x.paid)}\r\nBEGIN:VALARM\r\nTRIGGER:-P3D\r\nACTION:DISPLAY\r\nDESCRIPTION:Còn 3 ngày đến hạn đóng góp\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
       a.download = `nhac-${x.hd}.ics`;
