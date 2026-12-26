@@ -46,6 +46,7 @@
     .mb strong{font-size:15.5px;color:var(--d);font-weight:800}
     .mb .r{text-align:right}.mb .r strong{color:var(--t);font-size:13.5px}
     .mt{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13.5px;padding:10px 0;border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9}
+    .mt .full{grid-column:1 / -1}
     .mt span{color:var(--m);font-size:12px;display:block}
     .pw{margin:10px 0 12px}
     .pt{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:5px}
@@ -107,7 +108,7 @@
 
     <button class="btn-sync" onclick="syncAllCal()">🔔 Tạo lịch nhắc khách chưa liên lạc (10h & 15h)</button>
 
-    <input id="q" class="q" placeholder="Tìm tên, số HĐ, ngân hàng, SĐT..." oninput="draw()" />
+    <input id="q" class="q" placeholder="Tìm tên, địa chỉ, số HĐ, ngân hàng, SĐT..." oninput="draw()" />
     <div class="tabs">
       <div class="tab on" id="t-all" onclick="setTab('all')">Tất cả</div>
       <div class="tab" id="t-due" onclick="setTab('due')">Cần nhắc</div>
@@ -126,15 +127,20 @@
       <form id="f" onsubmit="save(event)">
         <div class="sb">
           <input type="hidden" id="cid" />
-          <div class="sec">1. Thông tin khách hàng</div>
+          <div class="sec">1. Thông tin người vay</div>
           <div class="fd"><label>Họ và tên *</label><input id="cname" required placeholder="Nhập họ tên khách hàng" /></div>
           <div class="fd"><label>Ngày tháng năm sinh</label><input type="date" id="dob" /></div>
-          <div class="r2">
-            <div class="fd"><label>SĐT vay (10 số) *</label><input type="tel" id="tel" inputmode="numeric" maxlength="10" required placeholder="09xxxxxxxx" oninput="only10(this)" /></div>
-            <div class="fd"><label>SĐT người thân</label><input type="tel" id="tel2" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx" oninput="only10(this)" /></div>
-          </div>
+          <div class="fd"><label>SĐT người vay (10 số) *</label><input type="tel" id="tel" inputmode="numeric" maxlength="10" required placeholder="09xxxxxxxx" oninput="only10(this)" /></div>
+          <div class="fd"><label>Địa chỉ người vay</label><input id="addr" placeholder="Số nhà, đường, ấp/khóm, xã/phường..." /></div>
 
-          <div class="sec">2. Ngân hàng & Hợp đồng</div>
+          <div class="sec">2. Người thân dự phòng</div>
+          <div class="r2">
+            <div class="fd"><label>Họ tên người thân</label><input id="refName" placeholder="VD: Nguyễn Thị B" /></div>
+            <div class="fd"><label>Quan hệ</label><input id="refRel" placeholder="VD: Vợ, Chồng, Mẹ..." /></div>
+          </div>
+          <div class="fd"><label>SĐT người thân (10 số)</label><input type="tel" id="tel2" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx" oninput="only10(this)" /></div>
+
+          <div class="sec">3. Ngân hàng & Hợp đồng</div>
           <div class="fd"><label>Ngân hàng / Cty tài chính *</label><input id="cty" required placeholder="VD: FE Credit, Home Credit, HD Saison..." /></div>
           <div class="r2">
             <div class="fd"><label>Số hợp đồng *</label><input id="hd" required placeholder="VD: DL042948071" /></div>
@@ -154,7 +160,7 @@
             <div class="fd"><label>Lãi suất</label><input type="text" id="rate" placeholder="VD: 2.5%/tháng" /></div>
           </div>
 
-          <div class="sec">3. Lịch đóng tiền</div>
+          <div class="sec">4. Lịch đóng tiền</div>
           <div class="fd"><label>Số tiền đóng mỗi kỳ (VNĐ) *</label><input type="text" id="monthly" inputmode="numeric" required placeholder="VD: 1.500.000" oninput="fmtMoney(this)" /></div>
           <div class="fd"><label>Ngày mua / vay</label><input type="date" id="buy" /></div>
           <div class="r2">
@@ -250,6 +256,14 @@
       if (x) { x.cStat = st; x.cMonth = curMonth(); store(); draw(); }
     }
 
+    function fmtRef(x) {
+      let s = '';
+      if (x.refName) s += x.refName;
+      if (x.refRel) s += (s ? ` (${x.refRel})` : x.refRel);
+      if (x.tel2) s += (s ? ` - ${x.tel2}` : x.tel2);
+      return s;
+    }
+
     function draw() {
       const k = g('q').value.toLowerCase().trim();
       const all = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total, cs: getCStat(x) }));
@@ -270,7 +284,7 @@
       }
 
       let arr = tab==='due' ? dueSoon : (tab==='done' ? all.filter(x => x.ok) : all);
-      if (k) arr = arr.filter(x => ((x.name||'')+(x.hd||'')+(x.cty||'')+(x.tel||'')+(x.tel2||'')).toLowerCase().includes(k));
+      if (k) arr = arr.filter(x => ((x.name||'')+(x.addr||'')+(x.hd||'')+(x.cty||'')+(x.tel||'')+(x.tel2||'')+(x.refName||'')).toLowerCase().includes(k));
       arr.sort((a,b) => (a.ok - b.ok) || ((a.cs==='ok') - (b.cs==='ok')) || (a.dl - b.dl));
 
       if (!arr.length) { g('list').innerHTML = '<div class="emp">Chưa có hợp đồng nào trong mục này.<br>Bấm <b>+ Thêm khách</b> ở góc trên để tạo mới.</div>'; return; }
@@ -281,100 +295,8 @@
         else if (x.dl<=3) { cls+=' soon'; bg=`<span class="bg bo1">Còn ${x.dl} ngày</span>`; }
         const pct = Math.min(100, Math.round((+x.paid / Math.max(1,+x.total))*100));
         const dt = x.type==='Vay tiền mặt' ? (x.loanAmt ? `Vay ${x.loanAmt}đ` : 'Vay tiền mặt') : (x.sp ? `Mua: ${x.sp}` : 'Mua góp SP');
+        const refTxt = fmtRef(x);
         const cstatHtml = !x.ok ? `<div class="cstat">
           <button class="csb ${x.cs==='ok'?'on-ok':''}" onclick="setCStat('${x.id}','ok')">✅ Đã liên lạc</button>
           <button class="csb ${x.cs==='no'?'on-no':''}" onclick="setCStat('${x.id}','no')">⏳ Chưa liên lạc</button>
-          <button class="csb ${x.cs==='tb'?'on-tb':''}" onclick="setCStat('${x.id}','tb')">📵 Thuê bao</button>
-        </div>` : '';
-
-        return `<div class="${cls}"><div onclick="edit('${x.id}')">
-          <div class="ctop"><div><div class="cn">${x.name}</div>${x.cty?`<div class="cty">${x.cty}</div>`:''}<div class="cs">HĐ: ${x.hd} • ${dt}</div></div>${bg}</div>
-          <div class="mb"><div><span>Đóng mỗi kỳ (Ngày ${x.day})</span><strong>${x.monthly?x.monthly+'đ':'Chưa nhập'}</strong></div><div class="r"><span>Còn nợ / Lãi suất</span><strong>${x.debtAmt?x.debtAmt+'đ':'—'}${x.rate?' • '+x.rate:''}</strong></div></div>
-          <div class="mt"><div><span>SĐT khách</span><strong>${x.tel}</strong></div>${x.tel2?`<div><span>SĐT người thân</span><strong>${x.tel2}</strong></div>`:''}${x.type==='Mua góp SP'&&x.prepay?`<div><span>Đã trả trước</span><strong>${x.prepay}đ</strong></div>`:''}${x.buy?`<div><span>Ngày mua / vay</span><strong>${x.buy}</strong></div>`:''}</div>
-          <div class="pw"><div class="pt"><span>Tiến độ góp</span><span>${x.paid} / ${x.total} kỳ (${pct}%)</span></div><div class="pb"><div class="pf" style="width:${pct}%"></div></div></div>
-        </div>${cstatHtml}<div class="acts">
-          <a class="act ac" href="tel:${x.tel}">Gọi khách</a>
-          <a class="act az" href="https://zalo.me/${x.tel}" target="_blank">Nhắn Zalo</a>
-          ${!x.ok?`<button class="act ap" onclick="plus('${x.id}')">Đã đóng (+1 kỳ)</button>`:''}
-          <button class="act al" onclick="calOne('${x.id}')">Lịch nhắc riêng</button>
-        </div></div>`;
-      }).join('');
-    }
-
-    function openForm() { g('f').reset(); g('cid').value=''; g('err').style.display='none'; g('mTitle').innerText='Thêm khách hàng'; g('btnDel').style.display='none'; toggleType(); g('m').style.display='block'; }
-    function closeForm() { g('m').style.display='none'; }
-
-    function save(e) {
-      e.preventDefault();
-      const t1 = g('tel').value.trim(), t2 = g('tel2').value.trim();
-      if (t1.length !== 10) { g('err').innerText='SĐT người vay bắt buộc đúng 10 số!'; g('err').style.display='block'; return; }
-      if (t2 && t2.length !== 10) { g('err').innerText='SĐT người thân bắt buộc đúng 10 số!'; g('err').style.display='block'; return; }
-      g('err').style.display='none';
-      const id = g('cid').value || Date.now().toString();
-      const old = list.find(x => x.id === id) || {};
-      const obj = { ...old, id, name:g('cname').value.trim(), dob:g('dob').value, cty:g('cty').value.trim(), hd:g('hd').value.trim(), type:g('type').value, sp:g('sp').value.trim(), prepay:g('prepay').value.trim(), loanAmt:g('loanAmt').value.trim(), debtAmt:g('debtAmt').value.trim(), rate:g('rate').value.trim(), monthly:g('monthly').value.trim(), tel:t1, tel2:t2, buy:g('buy').value, day:+g('day').value, total:+g('total').value, paid:+g('paid').value||0 };
-      const i = list.findIndex(x => x.id === id);
-      if (i >= 0) list[i] = obj; else list.push(obj);
-      store(); closeForm(); draw();
-    }
-
-    function edit(id) {
-      const x = list.find(i => i.id === id); if (!x) return;
-      g('err').style.display='none'; g('cid').value=x.id; g('cname').value=x.name||''; g('dob').value=x.dob||''; g('cty').value=x.cty||''; g('hd').value=x.hd||''; g('type').value=x.type||'Mua góp SP'; toggleType(); g('sp').value=x.sp||''; g('prepay').value=x.prepay||''; g('loanAmt').value=x.loanAmt||''; g('debtAmt').value=x.debtAmt||''; g('rate').value=x.rate||''; g('monthly').value=x.monthly||''; g('tel').value=x.tel||''; g('tel2').value=x.tel2||''; g('buy').value=x.buy||''; g('day').value=x.day||''; g('total').value=x.total||''; g('paid').value=x.paid||0;
-      g('mTitle').innerText='Sửa thông tin khách'; g('btnDel').style.display='block'; g('m').style.display='block';
-    }
-
-    function del() { if (confirm('Xóa khách hàng này khỏi danh sách?')) { list = list.filter(x => x.id !== g('cid').value); store(); closeForm(); draw(); } }
-    function plus(id) { const x = list.find(i => i.id === id); if (x && x.paid < x.total) { x.paid++; x.cStat = 'no'; store(); draw(); } }
-
-    function buildEvents(items) {
-      const byDay = {};
-      items.forEach(x => { const d = +x.day; if (!byDay[d]) byDay[d] = []; byDay[d].push(x); });
-      const n = new Date(), p = v => String(v).padStart(2,'0');
-      let out = [];
-      Object.keys(byDay).forEach(dayStr => {
-        const day = +dayStr, grp = byDay[day];
-        let due = new Date(n.getFullYear(), n.getMonth(), Math.min(day, 28));
-        if (due < n) due = new Date(n.getFullYear(), n.getMonth()+1, Math.min(day, 28));
-        const rem = new Date(due.getTime() - 3 * 86400000);
-        const d = `${rem.getFullYear()}${p(rem.getMonth()+1)}${p(rem.getDate())}`;
-        const cnt = Math.max(...grp.map(x => Math.max(1, x.total - x.paid)));
-        const names = grp.map(x => x.name).join(', ');
-        const title = `Chị Nhi đã liên hệ khách ${names} chưa?`;
-        const desc = grp.map((x, idx) => `${idx+1}. ${x.name} [${getCStat(x)==='tb'?'Thuê bao':'Chưa liên lạc'}] | HĐ: ${x.hd} (${x.cty||'TC'}) | Đóng: ${x.monthly||''}đ ngày ${x.day} | SĐT: ${x.tel}`).join('\\n');
-        const ev = (h, lbl) => `BEGIN:VEVENT\r\nSUMMARY:${title} (${lbl})\r\nDESCRIPTION:${desc}\r\nDTSTART:${d}T${h}0000\r\nDTEND:${d}T${h}1500\r\nRRULE:FREQ=MONTHLY;COUNT=${cnt}\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:${title}\r\nEND:VALARM\r\nEND:VEVENT`;
-        out.push(ev('10','10h sáng'), ev('15','3h chiều'));
-      });
-      return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\n${out.join('\r\n')}\r\nEND:VCALENDAR`;
-    }
-
-    function downloadIcs(ics, fname) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
-      a.download = fname; a.click();
-    }
-
-    function calOne(id) {
-      const x = list.find(i => i.id === id); if (!x) return;
-      downloadIcs(buildEvents([x]), `nhac-${x.hd}.ics`);
-    }
-
-    function syncAllCal() {
-      const active = list.filter(x => +x.paid < +x.total && getCStat(x) !== 'ok');
-      if (!active.length) return alert('Tất cả khách đang góp đều đã liên lạc xong!');
-      downloadIcs(buildEvents(active), 'nhac-chua-lien-lac.ics');
-    }
-
-    function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'})); a.download = `sotragop-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); }
-    function importBackup(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { try { const d = JSON.parse(r.result); if (Array.isArray(d)) { list = d; store(); draw(); alert('Khôi phục thành công '+d.length+' khách!'); } } catch { alert('File sao lưu không hợp lệ!'); } };
-      r.readAsText(f);
-    }
-
-    loadLogo();
-    draw();
-  </script>
-</body>
-</html>
+          <bu
