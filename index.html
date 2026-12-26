@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sổ Trả Góp" />
+  <title>Sổ Trả Góp</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, sans-serif; }
+    body { margin: 0; background: #f2f2f7; color: #1c1c1e; padding-bottom: 60px; }
+    .top { position: sticky; top: 0; background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e5ea; z-index: 10; }
+    .top h1 { margin: 0; font-size: 20px; }
+    .btn-add { background: #007aff; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-size: 15px; font-weight: 700; }
+    .wrap { padding: 12px 14px; max-width: 550px; margin: auto; }
+    .search { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #d1d1d6; font-size: 16px; margin-bottom: 12px; background: #fff; }
+    .card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; border-left: 6px solid #d1d1d6; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .soon { border-left-color: #ff9500; background: #fffcf5; }
+    .today { border-left-color: #ff3b30; background: #fff5f5; }
+    .done { border-left-color: #34c759; opacity: 0.7; }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .name { font-size: 18px; font-weight: 700; }
+    .tag { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+    .t-red { background: #ffcdd2; color: #b71c1c; }
+    .t-org { background: #ffe0b2; color: #e65100; }
+    .t-grn { background: #c8e6c9; color: #1b5e20; }
+    .t-gry { background: #e5e5ea; color: #3a3a3c; }
+    .info { font-size: 14.5px; line-height: 1.55; color: #3a3a3c; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .b { text-align: center; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; border: none; }
+    .b-call { background: #e8f5e9; color: #1b5e20; }
+    .b-zalo { background: #e3f2fd; color: #0d47a1; }
+    .b-ok { background: #f3e5f5; color: #6a1b9a; }
+    .b-cal { background: #fff3e0; color: #e65100; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 20; overflow-y: auto; padding: 16px; }
+    .box { background: #fff; border-radius: 16px; padding: 16px; max-width: 500px; margin: auto; }
+    .box h2 { margin: 0 0 10px; font-size: 19px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #d1d1d6; border-radius: 10px; font-size: 16px; background: #fff; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .foot { display: flex; gap: 10px; margin-top: 16px; }
+    .empty { text-align: center; color: #8e8e93; padding: 40px 10px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Sổ Trả Góp</h1>
+    <button class="btn-add" onclick="openForm()">+ Thêm khách</button>
+  </div>
+
+  <div class="wrap">
+    <input id="q" class="search" placeholder="Tìm tên, số HĐ, SĐT..." oninput="draw()" />
+    <div id="list"></div>
+  </div>
+
+  <div class="modal" id="m">
+    <div class="box">
+      <h2 id="mTitle">Thêm khách hàng</h2>
+      <form id="f" onsubmit="save(event)">
+        <input type="hidden" id="cid" />
+        <label>Họ tên *</label><input id="name" required />
+        <div class="g2">
+          <div><label>Ngày sinh</label><input type="date" id="dob" /></div>
+          <div><label>Số hợp đồng *</label><input id="hd" required /></div>
+        </div>
+        <div class="g2">
+          <div><label>Hình thức</label>
+            <select id="type"><option>Mua góp SP</option><option>Vay tiền mặt</option></select>
+          </div>
+          <div><label>Sản phẩm / Số tiền</label><input id="sp" placeholder="VD: Tủ lạnh / 15tr" /></div>
+        </div>
+        <div class="g2">
+          <div><label>SĐT người vay *</label><input type="tel" id="tel" required /></div>
+          <div><label>SĐT người thân</label><input type="tel" id="tel2" /></div>
+        </div>
+        <div class="g2">
+          <div><label>Ngày mua / vay</label><input type="date" id="buy" /></div>
+          <div><label>Ngày góp hàng tháng *</label><input type="number" id="day" min="1" max="31" required placeholder="1 - 31" /></div>
+        </div>
+        <div class="g2">
+          <div><label>Tổng số kỳ *</label><input type="number" id="total" min="1" max="60" required placeholder="VD: 12" /></div>
+          <div><label>Đã đóng (kỳ)</label><input type="number" id="paid" min="0" value="0" /></div>
+        </div>
+        <div class="foot">
+          <button type="button" class="b" style="flex:1;background:#e5e5ea" onclick="closeForm()">Hủy</button>
+          <button type="button" id="btnDel" class="b" style="background:#ffebee;color:#c62828;display:none" onclick="del()">Xóa</button>
+          <button type="submit" class="b" style="flex:1;background:#007aff;color:#fff">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+    let list = JSON.parse(localStorage.getItem('sogop') || '[]');
+    const store = () => localStorage.setItem('sogop', JSON.stringify(list));
+
+    function daysLeft(d) {
+      const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      const last = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate();
+      let next = new Date(n.getFullYear(), n.getMonth(), Math.min(d, last));
+      if (next < t) {
+        const last2 = new Date(n.getFullYear(), n.getMonth() + 2, 0).getDate();
+        next = new Date(n.getFullYear(), n.getMonth() + 1, Math.min(d, last2));
+      }
+      return Math.round((next - t) / 86400000);
+    }
+
+    function draw() {
+      const k = document.getElementById('q').value.toLowerCase().trim();
+      let arr = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total }));
+      if (k) arr = arr.filter(x => (x.name+x.hd+x.tel+x.tel2).toLowerCase().includes(k));
+      arr.sort((a, b) => (a.ok - b.ok) || (a.dl - b.dl));
+      if (!arr.length) return document.getElementById('list').innerHTML = '<div class="empty">Chưa có khách hàng nào.<br>Bấm "+ Thêm khách" ở góc trên để nhập.</div>';
+      document.getElementById('list').innerHTML = arr.map(x => {
+        let cls = 'card', tag = `<span class="tag t-gry">Còn ${x.dl} ngày</span>`;
+        if (x.ok) { cls += ' done'; tag = '<span class="tag t-grn">Đã xong</span>'; }
+        else if (x.dl === 0) { cls += ' today'; tag = '<span class="tag t-red">Đóng hôm nay</span>'; }
+        else if (x.dl <= 3) { cls += ' soon'; tag = `<span class="tag t-org">Còn ${x.dl} ngày</span>`; }
+        return `<div class="${cls}">
+          <div onclick="edit('${x.id}')">
+            <div class="head"><div class="name">${x.name}</div>${tag}</div>
+            <div class="info">
+              <b>HĐ:</b> ${x.hd} • ${x.type}: ${x.sp || '—'}<br>
+              <b>Ngày góp:</b> Ngày ${x.day} hàng tháng • <b>Kỳ:</b> ${x.paid}/${x.total}<br>
+              <b>SĐT:</b> ${x.tel} ${x.tel2 ? '• <b>Người thân:</b> ' + x.tel2 : ''}
+            </div>
+          </div>
+          <div class="btns">
+            <a class="b b-call" href="tel:${x.tel}">Gọi khách</a>
+            <a class="b b-zalo" href="https://zalo.me/${x.tel}" target="_blank">Nhắn Zalo</a>
+            ${!x.ok ? `<button class="b b-ok" onclick="plus('${x.id}')">Đã đóng (+1 kỳ)</button>` : ''}
+            <button class="b b-cal" onclick="cal('${x.id}')">Nhắc Lịch iPhone</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openForm() {
+      document.getElementById('f').reset();
+      document.getElementById('cid').value = '';
+      document.getElementById('mTitle').innerText = 'Thêm khách hàng';
+      document.getElementById('btnDel').style.display = 'none';
+      document.getElementById('m').style.display = 'block';
+    }
+    function closeForm() { document.getElementById('m').style.display = 'none'; }
+
+    function save(e) {
+      e.preventDefault();
+      const id = document.getElementById('cid').value || Date.now().toString();
+      const obj = {
+        id, name: name.value.trim(), dob: dob.value, hd: hd.value.trim(),
+        type: type.value, sp: sp.value.trim(), tel: tel.value.trim(),
+        tel2: tel2.value.trim(), buy: buy.value, day: +day.value,
+        total: +total.value, paid: +paid.value || 0
+      };
+      const i = list.findIndex(x => x.id === id);
+      if (i >= 0) list[i] = obj; else list.push(obj);
+      store(); closeForm(); draw();
+    }
+
+    function edit(id) {
+      const x = list.find(i => i.id === id); if (!x) return;
+      cid.value = x.id; name.value = x.name; dob.value = x.dob; hd.value = x.hd;
+      type.value = x.type; sp.value = x.sp; tel.value = x.tel; tel2.value = x.tel2;
+      buy.value = x.buy; day.value = x.day; total.value = x.total; paid.value = x.paid;
+      document.getElementById('mTitle').innerText = 'Sửa / Xóa khách';
+      document.getElementById('btnDel').style.display = 'block';
+      document.getElementById('m').style.display = 'block';
+    }
+
+    function del() {
+      if (confirm('Xóa khách hàng này?')) {
+        list = list.filter(x => x.id !== cid.value);
+        store(); closeForm(); draw();
+      }
+    }
+
+    function plus(id) {
+      const x = list.find(i => i.id === id);
+      if (x && x.paid < x.total) { x.paid++; store(); draw(); }
+    }
+
+    function cal(id) {
+      const x = list.find(i => i.id === id); if (!x) return;
+      const n = new Date();
+      let s = new Date(n.getFullYear(), n.getMonth(), Math.min(x.day, 28));
+      if (s < n) s = new Date(n.getFullYear(), n.getMonth() + 1, Math.min(x.day, 28));
+      const p = v => String(v).padStart(2, '0');
+      const dt = `${s.getFullYear()}${p(s.getMonth()+1)}${p(s.getDate())}T080000`;
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Nhắc góp: ${x.name} (${x.hd})\r\nDESCRIPTION:SĐT: ${x.tel} | Người thân: ${x.tel2}\r\nDTSTART:${dt}\r\nRRULE:FREQ=MONTHLY;COUNT=${Math.max(1, x.total - x.paid)}\r\nBEGIN:VALARM\r\nTRIGGER:-P3D\r\nACTION:DISPLAY\r\nDESCRIPTION:Còn 3 ngày đến hạn đóng góp\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = `nhac-${x.hd}.ics`;
+      a.click();
+    }
+
+    draw();
+  </script>
+</body>
+</html>
