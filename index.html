@@ -25,6 +25,9 @@
     .st{background:var(--c);border-radius:14px;padding:12px 8px;text-align:center;border:1px solid var(--b)}
     .st b{font-size:20px;display:block}
     .st span{font-size:12px;color:var(--m);font-weight:600}
+    .alert-box{display:none;background:#fef2f2;border:1.5px solid #fecaca;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:#991b1b;font-size:13.5px;line-height:1.5}
+    .alert-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-weight:800}
+    .btn-beep{background:#dc2626;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
     .btn-sync{width:100%;height:44px;border-radius:12px;border:1.5px solid #fed7aa;background:var(--ws);color:#c2410c;font-size:14px;font-weight:800;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
     .q{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--b);font-size:15px;background:var(--c);margin-bottom:12px;outline:none}
     .tabs{display:flex;gap:8px;margin-bottom:14px}
@@ -48,6 +51,11 @@
     .pt{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:5px}
     .pb{height:7px;background:var(--b);border-radius:10px;overflow:hidden}
     .pf{height:100%;background:var(--p);border-radius:10px}.card.done .pf{background:var(--o)}
+    .cstat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;background:#f8fafc;padding:5px;border-radius:12px;border:1px solid var(--b)}
+    .csb{border:none;background:transparent;padding:8px 4px;border-radius:9px;font-size:12px;font-weight:700;color:var(--m);cursor:pointer;text-align:center}
+    .csb.on-ok{background:var(--o);color:#fff}
+    .csb.on-no{background:var(--w);color:#fff}
+    .csb.on-tb{background:var(--d);color:#fff}
     .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .act{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
     .ac{background:var(--os);color:var(--o)}.az{background:var(--ps);color:var(--p)}.ap{background:#f3e8ff;color:#7e22ce}.al{background:var(--ws);color:var(--w)}
@@ -86,10 +94,18 @@
     <div class="sts">
       <div class="st"><b id="s1">0</b><span>Đang góp</span></div>
       <div class="st"><b style="color:var(--w)" id="s2">0</b><span>Sắp hạn (3N)</span></div>
-      <div class="st"><b style="color:var(--d)" id="s3">0</b><span>Hôm nay</span></div>
+      <div class="st"><b style="color:var(--d)" id="s3">0</b><span>Chưa liên lạc</span></div>
     </div>
 
-    <button class="btn-sync" onclick="syncAllCal()">🔔 Tạo lịch nhắc tất cả (10h sáng & 3h chiều)</button>
+    <div id="alertBox" class="alert-box">
+      <div class="alert-top">
+        <span>⚠️ Cần liên hệ ngay!</span>
+        <button class="btn-beep" onclick="playAlert()">🔊 Kêu chuông</button>
+      </div>
+      <div id="alertTxt"></div>
+    </div>
+
+    <button class="btn-sync" onclick="syncAllCal()">🔔 Tạo lịch nhắc khách chưa liên lạc (10h & 15h)</button>
 
     <input id="q" class="q" placeholder="Tìm tên, số HĐ, ngân hàng, SĐT..." oninput="draw()" />
     <div class="tabs">
@@ -119,7 +135,7 @@
           </div>
 
           <div class="sec">2. Ngân hàng & Hợp đồng</div>
-          <div class="fd"><label>Ngân hàng / Cty tài chính *</label><input id="cty" required placeholder="VD: FE Credit, Home Credit, VPBank..." /></div>
+          <div class="fd"><label>Ngân hàng / Cty tài chính *</label><input id="cty" required placeholder="VD: FE Credit, Home Credit, HD Saison..." /></div>
           <div class="r2">
             <div class="fd"><label>Số hợp đồng *</label><input id="hd" required placeholder="VD: DL042948071" /></div>
             <div class="fd"><label>Hình thức</label><select id="type" onchange="toggleType()"><option value="Mua góp SP">Mua góp SP</option><option value="Vay tiền mặt">Vay tiền mặt</option></select></div>
@@ -164,6 +180,8 @@
     try { list = JSON.parse(localStorage.getItem('sogop') || '[]'); if (!Array.isArray(list)) list = []; } catch(e) { list = []; }
     let tab = 'all';
     const store = () => { try { localStorage.setItem('sogop', JSON.stringify(list)); } catch(e) {} };
+    const curMonth = () => { const n = new Date(); return `${n.getFullYear()}-${n.getMonth()+1}`; };
+    const getCStat = x => (x.cMonth === curMonth() && x.cStat) ? x.cStat : 'no';
 
     try {
       const c = document.createElement('canvas'); c.width = 180; c.height = 180;
@@ -175,6 +193,20 @@
       x.font = 'bold 24px -apple-system,sans-serif'; x.fillText('TRẢ GÓP',90,140);
       g('appIcon').href = c.toDataURL('image/png');
     } catch(e) {}
+
+    function playAlert() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.22, 0.44].forEach(t => {
+          const o = ctx.createOscillator(), gn = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          gn.gain.setValueAtTime(0.3, ctx.currentTime + t);
+          gn.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + t + 0.18);
+          o.connect(gn); gn.connect(ctx.destination);
+          o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.18);
+        });
+      } catch(e) {}
+    }
 
     function loadLogo() {
       try {
@@ -213,18 +245,33 @@
       return Math.round((nx - t) / 86400000);
     }
     function setTab(t) { tab = t; ['all','due','done'].forEach(k => g('t-'+k).classList.toggle('on', k===t)); draw(); }
+    function setCStat(id, st) {
+      const x = list.find(i => i.id === id);
+      if (x) { x.cStat = st; x.cMonth = curMonth(); store(); draw(); }
+    }
 
     function draw() {
       const k = g('q').value.toLowerCase().trim();
-      const all = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total }));
+      const all = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total, cs: getCStat(x) }));
       const act = all.filter(x => !x.ok);
-      g('s1').innerText = act.length;
-      g('s2').innerText = act.filter(x => x.dl > 0 && x.dl <= 3).length;
-      g('s3').innerText = act.filter(x => x.dl === 0).length;
+      const dueSoon = act.filter(x => x.dl <= 3);
+      const needCall = dueSoon.filter(x => x.cs !== 'ok');
 
-      let arr = tab==='due' ? act.filter(x => x.dl <= 3) : (tab==='done' ? all.filter(x => x.ok) : all);
+      g('s1').innerText = act.length;
+      g('s2').innerText = dueSoon.length;
+      g('s3').innerText = needCall.length;
+
+      if (needCall.length) {
+        g('alertBox').style.display = 'block';
+        const names = needCall.map(x => `<b>${x.name}</b> (${x.cs === 'tb' ? 'Thuê bao' : 'Chưa liên lạc'})`).join(', ');
+        g('alertTxt').innerHTML = `Chị Nhi đã liên hệ khách: ${names} chưa?`;
+      } else {
+        g('alertBox').style.display = 'none';
+      }
+
+      let arr = tab==='due' ? dueSoon : (tab==='done' ? all.filter(x => x.ok) : all);
       if (k) arr = arr.filter(x => ((x.name||'')+(x.hd||'')+(x.cty||'')+(x.tel||'')+(x.tel2||'')).toLowerCase().includes(k));
-      arr.sort((a,b) => (a.ok - b.ok) || (a.dl - b.dl));
+      arr.sort((a,b) => (a.ok - b.ok) || ((a.cs==='ok') - (b.cs==='ok')) || (a.dl - b.dl));
 
       if (!arr.length) { g('list').innerHTML = '<div class="emp">Chưa có hợp đồng nào trong mục này.<br>Bấm <b>+ Thêm khách</b> ở góc trên để tạo mới.</div>'; return; }
       g('list').innerHTML = arr.map(x => {
@@ -234,12 +281,18 @@
         else if (x.dl<=3) { cls+=' soon'; bg=`<span class="bg bo1">Còn ${x.dl} ngày</span>`; }
         const pct = Math.min(100, Math.round((+x.paid / Math.max(1,+x.total))*100));
         const dt = x.type==='Vay tiền mặt' ? (x.loanAmt ? `Vay ${x.loanAmt}đ` : 'Vay tiền mặt') : (x.sp ? `Mua: ${x.sp}` : 'Mua góp SP');
+        const cstatHtml = !x.ok ? `<div class="cstat">
+          <button class="csb ${x.cs==='ok'?'on-ok':''}" onclick="setCStat('${x.id}','ok')">✅ Đã liên lạc</button>
+          <button class="csb ${x.cs==='no'?'on-no':''}" onclick="setCStat('${x.id}','no')">⏳ Chưa liên lạc</button>
+          <button class="csb ${x.cs==='tb'?'on-tb':''}" onclick="setCStat('${x.id}','tb')">📵 Thuê bao</button>
+        </div>` : '';
+
         return `<div class="${cls}"><div onclick="edit('${x.id}')">
           <div class="ctop"><div><div class="cn">${x.name}</div>${x.cty?`<div class="cty">${x.cty}</div>`:''}<div class="cs">HĐ: ${x.hd} • ${dt}</div></div>${bg}</div>
           <div class="mb"><div><span>Đóng mỗi kỳ (Ngày ${x.day})</span><strong>${x.monthly?x.monthly+'đ':'Chưa nhập'}</strong></div><div class="r"><span>Còn nợ / Lãi suất</span><strong>${x.debtAmt?x.debtAmt+'đ':'—'}${x.rate?' • '+x.rate:''}</strong></div></div>
           <div class="mt"><div><span>SĐT khách</span><strong>${x.tel}</strong></div>${x.tel2?`<div><span>SĐT người thân</span><strong>${x.tel2}</strong></div>`:''}${x.type==='Mua góp SP'&&x.prepay?`<div><span>Đã trả trước</span><strong>${x.prepay}đ</strong></div>`:''}${x.buy?`<div><span>Ngày mua / vay</span><strong>${x.buy}</strong></div>`:''}</div>
           <div class="pw"><div class="pt"><span>Tiến độ góp</span><span>${x.paid} / ${x.total} kỳ (${pct}%)</span></div><div class="pb"><div class="pf" style="width:${pct}%"></div></div></div>
-        </div><div class="acts">
+        </div>${cstatHtml}<div class="acts">
           <a class="act ac" href="tel:${x.tel}">Gọi khách</a>
           <a class="act az" href="https://zalo.me/${x.tel}" target="_blank">Nhắn Zalo</a>
           ${!x.ok?`<button class="act ap" onclick="plus('${x.id}')">Đã đóng (+1 kỳ)</button>`:''}
@@ -258,7 +311,8 @@
       if (t2 && t2.length !== 10) { g('err').innerText='SĐT người thân bắt buộc đúng 10 số!'; g('err').style.display='block'; return; }
       g('err').style.display='none';
       const id = g('cid').value || Date.now().toString();
-      const obj = { id, name:g('cname').value.trim(), dob:g('dob').value, cty:g('cty').value.trim(), hd:g('hd').value.trim(), type:g('type').value, sp:g('sp').value.trim(), prepay:g('prepay').value.trim(), loanAmt:g('loanAmt').value.trim(), debtAmt:g('debtAmt').value.trim(), rate:g('rate').value.trim(), monthly:g('monthly').value.trim(), tel:t1, tel2:t2, buy:g('buy').value, day:+g('day').value, total:+g('total').value, paid:+g('paid').value||0 };
+      const old = list.find(x => x.id === id) || {};
+      const obj = { ...old, id, name:g('cname').value.trim(), dob:g('dob').value, cty:g('cty').value.trim(), hd:g('hd').value.trim(), type:g('type').value, sp:g('sp').value.trim(), prepay:g('prepay').value.trim(), loanAmt:g('loanAmt').value.trim(), debtAmt:g('debtAmt').value.trim(), rate:g('rate').value.trim(), monthly:g('monthly').value.trim(), tel:t1, tel2:t2, buy:g('buy').value, day:+g('day').value, total:+g('total').value, paid:+g('paid').value||0 };
       const i = list.findIndex(x => x.id === id);
       if (i >= 0) list[i] = obj; else list.push(obj);
       store(); closeForm(); draw();
@@ -271,7 +325,7 @@
     }
 
     function del() { if (confirm('Xóa khách hàng này khỏi danh sách?')) { list = list.filter(x => x.id !== g('cid').value); store(); closeForm(); draw(); } }
-    function plus(id) { const x = list.find(i => i.id === id); if (x && x.paid < x.total) { x.paid++; store(); draw(); } }
+    function plus(id) { const x = list.find(i => i.id === id); if (x && x.paid < x.total) { x.paid++; x.cStat = 'no'; store(); draw(); } }
 
     function buildEvents(items) {
       const byDay = {};
@@ -287,7 +341,7 @@
         const cnt = Math.max(...grp.map(x => Math.max(1, x.total - x.paid)));
         const names = grp.map(x => x.name).join(', ');
         const title = `Chị Nhi đã liên hệ khách ${names} chưa?`;
-        const desc = grp.map((x, idx) => `${idx+1}. ${x.name} | HĐ: ${x.hd} (${x.cty||'TC'}) | Đóng: ${x.monthly||''}đ ngày ${x.day} | SĐT: ${x.tel}`).join('\\n');
+        const desc = grp.map((x, idx) => `${idx+1}. ${x.name} [${getCStat(x)==='tb'?'Thuê bao':'Chưa liên lạc'}] | HĐ: ${x.hd} (${x.cty||'TC'}) | Đóng: ${x.monthly||''}đ ngày ${x.day} | SĐT: ${x.tel}`).join('\\n');
         const ev = (h, lbl) => `BEGIN:VEVENT\r\nSUMMARY:${title} (${lbl})\r\nDESCRIPTION:${desc}\r\nDTSTART:${d}T${h}0000\r\nDTEND:${d}T${h}1500\r\nRRULE:FREQ=MONTHLY;COUNT=${cnt}\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:${title}\r\nEND:VALARM\r\nEND:VEVENT`;
         out.push(ev('10','10h sáng'), ev('15','3h chiều'));
       });
@@ -306,9 +360,9 @@
     }
 
     function syncAllCal() {
-      const active = list.filter(x => +x.paid < +x.total);
-      if (!active.length) return alert('Chưa có khách nào đang trả góp để tạo lịch nhắc!');
-      downloadIcs(buildEvents(active), 'nhac-tat-ca-khach.ics');
+      const active = list.filter(x => +x.paid < +x.total && getCStat(x) !== 'ok');
+      if (!active.length) return alert('Tất cả khách đang góp đều đã liên lạc xong!');
+      downloadIcs(buildEvents(active), 'nhac-chua-lien-lac.ics');
     }
 
     function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'})); a.download = `sotragop-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); }
