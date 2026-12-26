@@ -9,34 +9,36 @@
   <title>Sổ Trả Góp</title>
   <style>
     :root {
-      --primary: #0a66ff;
-      --primary-soft: #eef4ff;
-      --danger: #e53935;
-      --danger-soft: #ffebee;
-      --warn: #f57c00;
-      --warn-soft: #fff3e0;
-      --ok: #2e7d32;
-      --ok-soft: #e8f5e9;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --primary: #0a66ff; --primary-soft: #eef4ff;
+      --danger: #e53935; --danger-soft: #ffebee;
+      --warn: #f57c00; --warn-soft: #fff3e0;
+      --ok: #2e7d32; --ok-soft: #e8f5e9;
+      --bg: #f4f6f9; --card: #ffffff;
+      --text: #111827; --muted: #6b7280; --border: #e5e7eb;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
 
-    /* Header */
+    /* Header + Logo */
     .header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .header h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 10px; border: 1.5px dashed #cbd5e1;
+      background: #f8fafc; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center;
+    }
+    .logo-box.has-img { border: 1px solid var(--border); background: #fff; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-txt h1 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.2; }
+    .brand-txt small { font-size: 11px; color: var(--muted); }
     .btn-add {
       background: var(--primary); color: #fff; border: none; border-radius: 12px;
-      padding: 10px 16px; font-size: 14px; font-weight: 700;
+      padding: 10px 14px; font-size: 14px; font-weight: 700; white-space: nowrap;
       box-shadow: 0 3px 10px rgba(10,102,255,0.25);
     }
 
@@ -44,37 +46,27 @@
 
     /* Stats */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .stat { background: var(--card); border-radius: 14px; padding: 12px 10px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+    .stat { background: var(--card); border-radius: 14px; padding: 12px 8px; text-align: center; border: 1px solid var(--border); }
     .stat-num { font-size: 20px; font-weight: 800; }
     .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
 
     /* Search & Tabs */
-    .search {
-      width: 100%; height: 44px; padding: 0 14px; border-radius: 12px;
-      border: 1px solid var(--border); font-size: 15px; background: var(--card);
-      margin-bottom: 12px; outline: none;
-    }
+    .search { width: 100%; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); font-size: 15px; background: var(--card); margin-bottom: 12px; outline: none; }
     .search:focus { border-color: var(--primary); }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tab {
-      flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px;
-      background: #e9edf3; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
-    }
+    .tab { flex: 1; text-align: center; padding: 9px 6px; border-radius: 10px; background: #e9edf3; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
     .tab.active { background: var(--text); color: #fff; }
 
-    /* Customer Card */
-    .card {
-      background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border);
-      border-left: 5px solid #cbd5e1;
-    }
+    /* Card */
+    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); border-left: 5px solid #cbd5e1; }
     .card.soon { border-left-color: var(--warn); }
     .card.today { border-left-color: var(--danger); }
     .card.done { border-left-color: var(--ok); opacity: 0.78; }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    .c-name { font-size: 17px; font-weight: 800; color: var(--text); }
-    .c-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .c-name { font-size: 17px; font-weight: 800; }
+    .c-cty { display: inline-block; font-size: 11.5px; font-weight: 700; background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 6px; margin-top: 4px; }
+    .c-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .badge { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 20px; white-space: nowrap; }
     .b-red { background: var(--danger-soft); color: var(--danger); }
     .b-org { background: var(--warn-soft); color: var(--warn); }
@@ -85,27 +77,22 @@
     .meta span { color: var(--muted); font-size: 12px; display: block; }
     .meta strong { font-weight: 700; }
 
-    /* Progress bar */
     .prog-wrap { margin: 10px 0 12px; }
     .prog-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .prog-bar { height: 7px; background: #e5e7eb; border-radius: 10px; overflow: hidden; }
     .prog-fill { height: 100%; background: var(--primary); border-radius: 10px; }
     .card.done .prog-fill { background: var(--ok); }
 
-    /* Action Buttons */
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .act {
-      display: flex; align-items: center; justify-content: center; height: 40px;
-      border-radius: 10px; font-size: 13.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
-    }
+    .act { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
     .a-call { background: var(--ok-soft); color: var(--ok); }
     .a-zalo { background: var(--primary-soft); color: var(--primary); }
     .a-paid { background: #f3e8ff; color: #7e22ce; }
     .a-cal { background: var(--warn-soft); color: var(--warn); }
 
-    /* Modal Sheet */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 30; overflow-y: auto; padding: 16px 12px; }
-    .sheet { background: #fff; border-radius: 20px; max-width: 500px; margin: 8px auto; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    /* Modal */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 30; overflow-y: auto; padding: 14px 12px; }
+    .sheet { background: #fff; border-radius: 20px; max-width: 500px; margin: 4px auto; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
     .sheet-head { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .sheet-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
     .sheet-close { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; color: var(--muted); font-weight: 700; }
@@ -116,7 +103,7 @@
     .field { margin-bottom: 14px; min-width: 0; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .row2 > div { min-width: 0; }
-    label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
     input, select {
       width: 100%; max-width: 100%; min-width: 0; height: 44px; padding: 0 12px;
       border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px;
@@ -127,6 +114,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
     }
+    .err-msg { color: var(--danger); font-size: 13px; font-weight: 600; margin-top: 8px; display: none; }
 
     .sheet-foot { padding: 14px 18px; border-top: 1px solid var(--border); display: flex; gap: 12px; background: #fff; }
     .btn-f { height: 46px; border-radius: 12px; font-size: 15px; font-weight: 700; border: none; cursor: pointer; }
@@ -138,7 +126,14 @@
 </head>
 <body>
   <div class="header">
-    <h1>Sổ Trả Góp</h1>
+    <div class="brand" onclick="g('logoInput').click()">
+      <div class="logo-box" id="logoBox">Logo</div>
+      <div class="brand-txt">
+        <h1>Sổ Trả Góp</h1>
+        <small>Chạm logo để đổi ảnh</small>
+      </div>
+      <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="pickLogo(event)" />
+    </div>
     <button class="btn-add" onclick="openForm()">+ Thêm khách</button>
   </div>
 
@@ -149,7 +144,7 @@
       <div class="stat"><div class="stat-num" style="color:var(--danger)" id="st-today">0</div><div class="stat-lbl">Hôm nay</div></div>
     </div>
 
-    <input id="q" class="search" placeholder="Tìm theo tên, số hợp đồng, SĐT..." oninput="draw()" />
+    <input id="q" class="search" placeholder="Tìm tên, số HĐ, công ty, SĐT..." oninput="draw()" />
 
     <div class="tabs">
       <div class="tab active" id="t-all" onclick="setTab('all')">Tất cả</div>
@@ -170,7 +165,7 @@
         <div class="sheet-body">
           <input type="hidden" id="cid" />
 
-          <div class="sec-title">Thông tin khách hàng</div>
+          <div class="sec-title">1. Thông tin khách hàng</div>
           <div class="field">
             <label>Họ và tên *</label>
             <input id="cname" required placeholder="Nhập họ tên khách hàng" />
@@ -181,16 +176,20 @@
           </div>
           <div class="row2">
             <div class="field">
-              <label>SĐT người vay *</label>
-              <input type="tel" id="tel" required placeholder="09xxxxxxxx" />
+              <label>SĐT người vay (10 số) *</label>
+              <input type="tel" id="tel" inputmode="numeric" maxlength="10" required placeholder="09xxxxxxxx" oninput="only10(this)" />
             </div>
             <div class="field">
-              <label>SĐT người thân</label>
-              <input type="tel" id="tel2" placeholder="09xxxxxxxx" />
+              <label>SĐT người thân (10 số)</label>
+              <input type="tel" id="tel2" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx" oninput="only10(this)" />
             </div>
           </div>
 
-          <div class="sec-title">Chi tiết hợp đồng</div>
+          <div class="sec-title">2. Hợp đồng tài chính</div>
+          <div class="field">
+            <label>Công ty tài chính *</label>
+            <input id="cty" required placeholder="VD: FE Credit, Home Credit, HD Saison..." />
+          </div>
           <div class="field">
             <label>Số hợp đồng *</label>
             <input id="hd" required placeholder="VD: DL042948071" />
@@ -209,7 +208,7 @@
             </div>
           </div>
 
-          <div class="sec-title">Lịch đóng tiền</div>
+          <div class="sec-title">3. Lịch đóng tiền</div>
           <div class="field">
             <label>Ngày mua / vay</label>
             <input type="date" id="buy" />
@@ -228,6 +227,7 @@
             <label>Số kỳ đã đóng</label>
             <input type="number" id="paid" min="0" value="0" />
           </div>
+          <div id="err" class="err-msg"></div>
         </div>
 
         <div class="sheet-foot">
@@ -245,6 +245,36 @@
     let list = JSON.parse(localStorage.getItem('sogop') || '[]');
     let tab = 'all';
     const store = () => localStorage.setItem('sogop', JSON.stringify(list));
+
+    // Load saved logo
+    function loadLogo() {
+      const img = localStorage.getItem('sogop_logo');
+      if (img) {
+        g('logoBox').classList.add('has-img');
+        g('logoBox').innerHTML = `<img src="${img}" alt="Logo" />`;
+      }
+    }
+    function pickLogo(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const s = Math.min(160 / img.width, 160 / img.height, 1);
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL('image/png');
+          localStorage.setItem('sogop_logo', dataUrl);
+          loadLogo();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function only10(el) { el.value = el.value.replace(/\D/g, '').slice(0, 10); }
 
     function daysLeft(d) {
       const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
@@ -274,7 +304,7 @@
       let arr = all;
       if (tab === 'due') arr = active.filter(x => x.dl <= 3);
       else if (tab === 'done') arr = all.filter(x => x.ok);
-      if (k) arr = arr.filter(x => (x.name+x.hd+x.tel+x.tel2).toLowerCase().includes(k));
+      if (k) arr = arr.filter(x => ((x.name||'')+(x.hd||'')+(x.cty||'')+(x.tel||'')+(x.tel2||'')).toLowerCase().includes(k));
       arr.sort((a, b) => (a.ok - b.ok) || (a.dl - b.dl));
 
       if (!arr.length) {
@@ -294,6 +324,7 @@
             <div class="card-top">
               <div>
                 <div class="c-name">${x.name}</div>
+                ${x.cty ? `<div class="c-cty">${x.cty}</div>` : ''}
                 <div class="c-sub">HĐ: ${x.hd} • ${x.type}${x.sp ? ' ('+x.sp+')' : ''}</div>
               </div>
               ${badge}
@@ -322,6 +353,7 @@
     function openForm() {
       g('f').reset();
       g('cid').value = '';
+      g('err').style.display = 'none';
       g('mTitle').innerText = 'Thêm khách hàng';
       g('btnDel').style.display = 'none';
       g('m').style.display = 'block';
@@ -330,12 +362,27 @@
 
     function save(e) {
       e.preventDefault();
+      const t1 = g('tel').value.trim();
+      const t2 = g('tel2').value.trim();
+      if (t1.length !== 10) {
+        g('err').innerText = 'SĐT người vay bắt buộc phải nhập đúng 10 chữ số!';
+        g('err').style.display = 'block';
+        return;
+      }
+      if (t2 && t2.length !== 10) {
+        g('err').innerText = 'SĐT người thân bắt buộc phải nhập đúng 10 chữ số!';
+        g('err').style.display = 'block';
+        return;
+      }
+      g('err').style.display = 'none';
+
       const id = g('cid').value || Date.now().toString();
       const obj = {
-        id, name: g('cname').value.trim(), dob: g('dob').value, hd: g('hd').value.trim(),
-        type: g('type').value, sp: g('sp').value.trim(), tel: g('tel').value.trim(),
-        tel2: g('tel2').value.trim(), buy: g('buy').value, day: +g('day').value,
-        total: +g('total').value, paid: +g('paid').value || 0
+        id, name: g('cname').value.trim(), dob: g('dob').value,
+        cty: g('cty').value.trim(), hd: g('hd').value.trim(),
+        type: g('type').value, sp: g('sp').value.trim(),
+        tel: t1, tel2: t2, buy: g('buy').value,
+        day: +g('day').value, total: +g('total').value, paid: +g('paid').value || 0
       };
       const i = list.findIndex(x => x.id === id);
       if (i >= 0) list[i] = obj; else list.push(obj);
@@ -344,41 +391,17 @@
 
     function edit(id) {
       const x = list.find(i => i.id === id); if (!x) return;
-      g('cid').value = x.id; g('cname').value = x.name; g('dob').value = x.dob; g('hd').value = x.hd;
-      g('type').value = x.type; g('sp').value = x.sp; g('tel').value = x.tel; g('tel2').value = x.tel2;
-      g('buy').value = x.buy; g('day').value = x.day; g('total').value = x.total; g('paid').value = x.paid;
+      g('err').style.display = 'none';
+      g('cid').value = x.id; g('cname').value = x.name || ''; g('dob').value = x.dob || '';
+      g('cty').value = x.cty || ''; g('hd').value = x.hd || '';
+      g('type').value = x.type || 'Mua góp SP'; g('sp').value = x.sp || '';
+      g('tel').value = x.tel || ''; g('tel2').value = x.tel2 || '';
+      g('buy').value = x.buy || ''; g('day').value = x.day || '';
+      g('total').value = x.total || ''; g('paid').value = x.paid || 0;
       g('mTitle').innerText = 'Sửa thông tin khách';
       g('btnDel').style.display = 'block';
       g('m').style.display = 'block';
     }
 
     function del() {
-      if (confirm('Xóa khách hàng này khỏi danh sách?')) {
-        list = list.filter(x => x.id !== g('cid').value);
-        store(); closeForm(); draw();
-      }
-    }
-
-    function plus(id) {
-      const x = list.find(i => i.id === id);
-      if (x && x.paid < x.total) { x.paid++; store(); draw(); }
-    }
-
-    function cal(id) {
-      const x = list.find(i => i.id === id); if (!x) return;
-      const n = new Date();
-      let s = new Date(n.getFullYear(), n.getMonth(), Math.min(x.day, 28));
-      if (s < n) s = new Date(n.getFullYear(), n.getMonth() + 1, Math.min(x.day, 28));
-      const p = v => String(v).padStart(2, '0');
-      const dt = `${s.getFullYear()}${p(s.getMonth()+1)}${p(s.getDate())}T080000`;
-      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Nhắc góp: ${x.name} (${x.hd})\r\nDESCRIPTION:SĐT: ${x.tel} | Người thân: ${x.tel2 || 'Không'}\r\nDTSTART:${dt}\r\nRRULE:FREQ=MONTHLY;COUNT=${Math.max(1, x.total - x.paid)}\r\nBEGIN:VALARM\r\nTRIGGER:-P3D\r\nACTION:DISPLAY\r\nDESCRIPTION:Còn 3 ngày đến hạn đóng góp\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      a.download = `nhac-${x.hd}.ics`;
-      a.click();
-    }
-
-    draw();
-  </script>
-</body>
-</html>
+    
