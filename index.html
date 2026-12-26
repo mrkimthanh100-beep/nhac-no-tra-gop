@@ -58,7 +58,7 @@
       <h2 id="mTitle">Thêm khách hàng</h2>
       <form id="f" onsubmit="save(event)">
         <input type="hidden" id="cid" />
-        <label>Họ tên *</label><input id="name" required />
+        <label>Họ tên *</label><input id="cname" required />
         <div class="g2">
           <div><label>Ngày sinh</label><input type="date" id="dob" /></div>
           <div><label>Số hợp đồng *</label><input id="hd" required /></div>
@@ -92,6 +92,7 @@
 
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+    const g = id => document.getElementById(id);
     let list = JSON.parse(localStorage.getItem('sogop') || '[]');
     const store = () => localStorage.setItem('sogop', JSON.stringify(list));
 
@@ -107,12 +108,12 @@
     }
 
     function draw() {
-      const k = document.getElementById('q').value.toLowerCase().trim();
+      const k = g('q').value.toLowerCase().trim();
       let arr = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total }));
       if (k) arr = arr.filter(x => (x.name+x.hd+x.tel+x.tel2).toLowerCase().includes(k));
       arr.sort((a, b) => (a.ok - b.ok) || (a.dl - b.dl));
-      if (!arr.length) return document.getElementById('list').innerHTML = '<div class="empty">Chưa có khách hàng nào.<br>Bấm "+ Thêm khách" ở góc trên để nhập.</div>';
-      document.getElementById('list').innerHTML = arr.map(x => {
+      if (!arr.length) return g('list').innerHTML = '<div class="empty">Chưa có khách hàng nào.<br>Bấm "+ Thêm khách" ở góc trên để nhập.</div>';
+      g('list').innerHTML = arr.map(x => {
         let cls = 'card', tag = `<span class="tag t-gry">Còn ${x.dl} ngày</span>`;
         if (x.ok) { cls += ' done'; tag = '<span class="tag t-grn">Đã xong</span>'; }
         else if (x.dl === 0) { cls += ' today'; tag = '<span class="tag t-red">Đóng hôm nay</span>'; }
@@ -137,22 +138,22 @@
     }
 
     function openForm() {
-      document.getElementById('f').reset();
-      document.getElementById('cid').value = '';
-      document.getElementById('mTitle').innerText = 'Thêm khách hàng';
-      document.getElementById('btnDel').style.display = 'none';
-      document.getElementById('m').style.display = 'block';
+      g('f').reset();
+      g('cid').value = '';
+      g('mTitle').innerText = 'Thêm khách hàng';
+      g('btnDel').style.display = 'none';
+      g('m').style.display = 'block';
     }
-    function closeForm() { document.getElementById('m').style.display = 'none'; }
+    function closeForm() { g('m').style.display = 'none'; }
 
     function save(e) {
       e.preventDefault();
-      const id = document.getElementById('cid').value || Date.now().toString();
+      const id = g('cid').value || Date.now().toString();
       const obj = {
-        id, name: name.value.trim(), dob: dob.value, hd: hd.value.trim(),
-        type: type.value, sp: sp.value.trim(), tel: tel.value.trim(),
-        tel2: tel2.value.trim(), buy: buy.value, day: +day.value,
-        total: +total.value, paid: +paid.value || 0
+        id, name: g('cname').value.trim(), dob: g('dob').value, hd: g('hd').value.trim(),
+        type: g('type').value, sp: g('sp').value.trim(), tel: g('tel').value.trim(),
+        tel2: g('tel2').value.trim(), buy: g('buy').value, day: +g('day').value,
+        total: +g('total').value, paid: +g('paid').value || 0
       };
       const i = list.findIndex(x => x.id === id);
       if (i >= 0) list[i] = obj; else list.push(obj);
@@ -161,17 +162,17 @@
 
     function edit(id) {
       const x = list.find(i => i.id === id); if (!x) return;
-      cid.value = x.id; name.value = x.name; dob.value = x.dob; hd.value = x.hd;
-      type.value = x.type; sp.value = x.sp; tel.value = x.tel; tel2.value = x.tel2;
-      buy.value = x.buy; day.value = x.day; total.value = x.total; paid.value = x.paid;
-      document.getElementById('mTitle').innerText = 'Sửa / Xóa khách';
-      document.getElementById('btnDel').style.display = 'block';
-      document.getElementById('m').style.display = 'block';
+      g('cid').value = x.id; g('cname').value = x.name; g('dob').value = x.dob; g('hd').value = x.hd;
+      g('type').value = x.type; g('sp').value = x.sp; g('tel').value = x.tel; g('tel2').value = x.tel2;
+      g('buy').value = x.buy; g('day').value = x.day; g('total').value = x.total; g('paid').value = x.paid;
+      g('mTitle').innerText = 'Sửa / Xóa khách';
+      g('btnDel').style.display = 'block';
+      g('m').style.display = 'block';
     }
 
     function del() {
       if (confirm('Xóa khách hàng này?')) {
-        list = list.filter(x => x.id !== cid.value);
+        list = list.filter(x => x.id !== g('cid').value);
         store(); closeForm(); draw();
       }
     }
