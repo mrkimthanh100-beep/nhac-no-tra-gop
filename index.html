@@ -15,69 +15,40 @@
     .hd{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:12px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;gap:10px}
     .br{display:flex;align-items:center;gap:10px;cursor:pointer}
     .lg{width:40px;height:40px;border-radius:10px;border:1.5px dashed #cbd5e1;background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:11px;font-weight:700;color:var(--m)}
-    .lg.ok{border:1px solid var(--b);background:#fff}
-    .lg img{width:100%;height:100%;object-fit:contain}
-    .br h1{margin:0;font-size:18px;font-weight:800;line-height:1.2}
-    .br small{font-size:11px;color:var(--m)}
+    .lg.ok{border:1px solid var(--b);background:#fff}.lg img{width:100%;height:100%;object-fit:contain}
+    .br h1{margin:0;font-size:18px;font-weight:800;line-height:1.2}.br small{font-size:11px;color:var(--m)}
     .add{background:var(--p);color:#fff;border:none;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;white-space:nowrap}
     .wrap{padding:14px 16px;max-width:560px;margin:auto}
     .sts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-    .st{background:var(--c);border-radius:14px;padding:12px 8px;text-align:center;border:1px solid var(--b)}
-    .st b{font-size:20px;display:block}
-    .st span{font-size:12px;color:var(--m);font-weight:600}
+    .st{background:var(--c);border-radius:14px;padding:12px 8px;text-align:center;border:1px solid var(--b)}.st b{font-size:20px;display:block}.st span{font-size:12px;color:var(--m);font-weight:600}
     .alert-box{display:none;background:#fef2f2;border:1.5px solid #fecaca;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:#991b1b;font-size:13.5px;line-height:1.5}
     .alert-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-weight:800}
     .btn-beep{background:#dc2626;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
     .btn-sync{width:100%;height:44px;border-radius:12px;border:1.5px solid #fed7aa;background:var(--ws);color:#c2410c;font-size:14px;font-weight:800;margin-bottom:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
     .q{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--b);font-size:15px;background:var(--c);margin-bottom:12px;outline:none}
     .tabs{display:flex;gap:8px;margin-bottom:14px}
-    .tab{flex:1;text-align:center;padding:9px 6px;border-radius:10px;background:#e9edf3;color:var(--m);font-size:13px;font-weight:700;cursor:pointer}
-    .tab.on{background:var(--t);color:#fff}
+    .tab{flex:1;text-align:center;padding:9px 6px;border-radius:10px;background:#e9edf3;color:var(--m);font-size:13px;font-weight:700;cursor:pointer}.tab.on{background:var(--t);color:#fff}
     .card{background:var(--c);border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid var(--b);border-left:5px solid #cbd5e1}
     .card.soon{border-left-color:var(--w)}.card.today{border-left-color:var(--d)}.card.done{border-left-color:var(--o);opacity:.78}
     .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
-    .cn{font-size:17px;font-weight:800}
-    .cty{display:inline-block;font-size:11.5px;font-weight:700;background:var(--ps);color:var(--p);padding:2px 8px;border-radius:6px;margin-top:4px}
-    .cs{font-size:13px;color:var(--m);margin-top:4px}
-    .bg{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;white-space:nowrap}
-    .br1{background:var(--ds);color:var(--d)}.bo1{background:var(--ws);color:var(--w)}.bg1{background:var(--os);color:var(--o)}.bk1{background:#f1f5f9;color:#475569}
+    .cn{font-size:17px;font-weight:800}.cty{display:inline-block;font-size:11.5px;font-weight:700;background:var(--ps);color:var(--p);padding:2px 8px;border-radius:6px;margin-top:4px}.cs{font-size:13px;color:var(--m);margin-top:4px}
+    .bg{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;white-space:nowrap}.br1{background:var(--ds);color:var(--d)}.bo1{background:var(--ws);color:var(--w)}.bg1{background:var(--os);color:var(--o)}.bk1{background:#f1f5f9;color:#475569}
     .mb{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-    .mb span{font-size:12px;color:var(--m);display:block}
-    .mb strong{font-size:15.5px;color:var(--d);font-weight:800}
-    .mb .r{text-align:right}.mb .r strong{color:var(--t);font-size:13.5px}
-    .mt{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13.5px;padding:10px 0;border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9}
-    .mt .full{grid-column:1 / -1}
-    .mt span{color:var(--m);font-size:12px;display:block}
-    .pw{margin:10px 0 12px}
-    .pt{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:5px}
-    .pb{height:7px;background:var(--b);border-radius:10px;overflow:hidden}
-    .pf{height:100%;background:var(--p);border-radius:10px}.card.done .pf{background:var(--o)}
+    .mb span{font-size:12px;color:var(--m);display:block}.mb strong{font-size:15.5px;color:var(--d);font-weight:800}.mb .r{text-align:right}.mb .r strong{color:var(--t);font-size:13.5px}
+    .mt{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13.5px;padding:10px 0;border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9}.mt .full{grid-column:1 / -1}.mt span{color:var(--m);font-size:12px;display:block}
+    .pw{margin:10px 0 12px}.pt{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:5px}.pb{height:7px;background:var(--b);border-radius:10px;overflow:hidden}.pf{height:100%;background:var(--p);border-radius:10px}.card.done .pf{background:var(--o)}
     .cstat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;background:#f8fafc;padding:5px;border-radius:12px;border:1px solid var(--b)}
-    .csb{border:none;background:transparent;padding:8px 4px;border-radius:9px;font-size:12px;font-weight:700;color:var(--m);cursor:pointer;text-align:center}
-    .csb.on-ok{background:var(--o);color:#fff}
-    .csb.on-no{background:var(--w);color:#fff}
-    .csb.on-tb{background:var(--d);color:#fff}
+    .csb{border:none;background:transparent;padding:8px 4px;border-radius:9px;font-size:12px;font-weight:700;color:var(--m);cursor:pointer;text-align:center}.csb.on-ok{background:var(--o);color:#fff}.csb.on-no{background:var(--w);color:#fff}.csb.on-tb{background:var(--d);color:#fff}
     .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .act{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
-    .ac{background:var(--os);color:var(--o)}.az{background:var(--ps);color:var(--p)}.ap{background:#f3e8ff;color:#7e22ce}.al{background:var(--ws);color:var(--w)}
-    .bk{display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--b)}
-    .bb{flex:1;height:42px;border-radius:12px;border:1px solid var(--b);background:#fff;color:#374151;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .act{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;border:none;cursor:pointer}.ac{background:var(--os);color:var(--o)}.az{background:var(--ps);color:var(--p)}.ap{background:#f3e8ff;color:#7e22ce}.al{background:var(--ws);color:var(--w)}
+    .bk{display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--b)}.bb{flex:1;height:42px;border-radius:12px;border:1px solid var(--b);background:#fff;color:#374151;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
     .md{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:30;overflow-y:auto;padding:14px 12px}
-    .sh{background:#fff;border-radius:20px;max-width:500px;margin:4px auto;overflow:hidden}
-    .shd{padding:16px 18px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
-    .shd h2{margin:0;font-size:18px;font-weight:800}
-    .sx{background:#f1f5f9;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;color:var(--m);font-weight:700}
-    .sb{padding:16px 18px}
-    .sec{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--p);margin:16px 0 10px}.sec:first-child{margin-top:0}
-    .fd{margin-bottom:14px;min-width:0}
-    .r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.r2>div{min-width:0}
+    .sh{background:#fff;border-radius:20px;max-width:500px;margin:4px auto;overflow:hidden}.shd{padding:16px 18px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}.shd h2{margin:0;font-size:18px;font-weight:800}.sx{background:#f1f5f9;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;color:var(--m);font-weight:700}.sb{padding:16px 18px}
+    .sec{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--p);margin:16px 0 10px}.sec:first-child{margin-top:0}.fd{margin-bottom:14px;min-width:0}.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.r2>div{min-width:0}
     label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px}
     input,select{width:100%;max-width:100%;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--b);border-radius:12px;font-size:15px;background:#f9fafb;color:var(--t);outline:none;-webkit-appearance:none;appearance:none}
-    input:focus,select:focus{border-color:var(--p);background:#fff}
-    .err{color:var(--d);font-size:13px;font-weight:600;margin-top:8px;display:none}
-    .sf{padding:14px 18px;border-top:1px solid var(--b);display:flex;gap:12px;background:#fff}
-    .bf{height:46px;border-radius:12px;font-size:15px;font-weight:700;border:none;cursor:pointer}
-    .bc{flex:1;background:#f1f5f9;color:#475569}.bd{padding:0 16px;background:var(--ds);color:var(--d);display:none}.bs{flex:1.4;background:var(--p);color:#fff}
+    input:focus,select:focus{border-color:var(--p);background:#fff}.err{color:var(--d);font-size:13px;font-weight:600;margin-top:8px;display:none}
+    .sf{padding:14px 18px;border-top:1px solid var(--b);display:flex;gap:12px;background:#fff}.bf{height:46px;border-radius:12px;font-size:15px;font-weight:700;border:none;cursor:pointer}.bc{flex:1;background:#f1f5f9;color:#475569}.bd{padding:0 16px;background:var(--ds);color:var(--d);display:none}.bs{flex:1.4;background:var(--p);color:#fff}
     .emp{text-align:center;color:var(--m);padding:40px 16px;font-size:15px;line-height:1.6}
   </style>
 </head>
@@ -90,24 +61,17 @@
     </div>
     <button class="add" onclick="openForm()">+ Thêm khách</button>
   </div>
-
   <div class="wrap">
     <div class="sts">
       <div class="st"><b id="s1">0</b><span>Đang góp</span></div>
       <div class="st"><b style="color:var(--w)" id="s2">0</b><span>Sắp hạn (3N)</span></div>
       <div class="st"><b style="color:var(--d)" id="s3">0</b><span>Chưa liên lạc</span></div>
     </div>
-
     <div id="alertBox" class="alert-box">
-      <div class="alert-top">
-        <span>⚠️ Cần liên hệ ngay!</span>
-        <button class="btn-beep" onclick="playAlert()">🔊 Kêu chuông</button>
-      </div>
+      <div class="alert-top"><span>⚠️ Cần liên hệ ngay!</span><button class="btn-beep" onclick="playAlert()">🔊 Kêu chuông</button></div>
       <div id="alertTxt"></div>
     </div>
-
     <button class="btn-sync" onclick="syncAllCal()">🔔 Tạo lịch nhắc khách chưa liên lạc (10h & 15h)</button>
-
     <input id="q" class="q" placeholder="Tìm tên, địa chỉ, số HĐ, ngân hàng, SĐT..." oninput="draw()" />
     <div class="tabs">
       <div class="tab on" id="t-all" onclick="setTab('all')">Tất cả</div>
@@ -120,7 +84,6 @@
       <label class="bb" style="margin:0">Khôi phục dữ liệu<input type="file" accept=".json" style="display:none" onchange="importBackup(event)" /></label>
     </div>
   </div>
-
   <div class="md" id="m">
     <div class="sh">
       <div class="shd"><h2 id="mTitle">Thêm khách hàng</h2><button type="button" class="sx" onclick="closeForm()">×</button></div>
@@ -132,34 +95,27 @@
           <div class="fd"><label>Ngày tháng năm sinh</label><input type="date" id="dob" /></div>
           <div class="fd"><label>SĐT người vay (10 số) *</label><input type="tel" id="tel" inputmode="numeric" maxlength="10" required placeholder="09xxxxxxxx" oninput="only10(this)" /></div>
           <div class="fd"><label>Địa chỉ người vay</label><input id="addr" placeholder="Số nhà, đường, ấp/khóm, xã/phường..." /></div>
-
           <div class="sec">2. Người thân dự phòng</div>
           <div class="r2">
             <div class="fd"><label>Họ tên người thân</label><input id="refName" placeholder="VD: Nguyễn Thị B" /></div>
             <div class="fd"><label>Quan hệ</label><input id="refRel" placeholder="VD: Vợ, Chồng, Mẹ..." /></div>
           </div>
           <div class="fd"><label>SĐT người thân (10 số)</label><input type="tel" id="tel2" inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx" oninput="only10(this)" /></div>
-
           <div class="sec">3. Ngân hàng & Hợp đồng</div>
           <div class="fd"><label>Ngân hàng / Cty tài chính *</label><input id="cty" required placeholder="VD: FE Credit, Home Credit, HD Saison..." /></div>
           <div class="r2">
             <div class="fd"><label>Số hợp đồng *</label><input id="hd" required placeholder="VD: DL042948071" /></div>
             <div class="fd"><label>Hình thức</label><select id="type" onchange="toggleType()"><option value="Mua góp SP">Mua góp SP</option><option value="Vay tiền mặt">Vay tiền mặt</option></select></div>
           </div>
-
           <div id="grp-sp">
             <div class="fd"><label>Sản phẩm mua góp</label><input id="sp" placeholder="VD: Tủ lạnh, iPhone 15..." /></div>
             <div class="fd"><label>Số tiền trả trước (VNĐ)</label><input type="text" id="prepay" inputmode="numeric" placeholder="VD: 3.000.000" oninput="fmtMoney(this)" /></div>
           </div>
-          <div id="grp-cash" style="display:none">
-            <div class="fd"><label>Số tiền vay (VNĐ)</label><input type="text" id="loanAmt" inputmode="numeric" placeholder="VD: 20.000.000" oninput="fmtMoney(this)" /></div>
-          </div>
-
+          <div id="grp-cash" style="display:none"><div class="fd"><label>Số tiền vay (VNĐ)</label><input type="text" id="loanAmt" inputmode="numeric" placeholder="VD: 20.000.000" oninput="fmtMoney(this)" /></div></div>
           <div class="r2">
             <div class="fd"><label>Đang nợ lại (VNĐ)</label><input type="text" id="debtAmt" inputmode="numeric" placeholder="VD: 15.000.000" oninput="fmtMoney(this)" /></div>
             <div class="fd"><label>Lãi suất</label><input type="text" id="rate" placeholder="VD: 2.5%/tháng" /></div>
           </div>
-
           <div class="sec">4. Lịch đóng tiền</div>
           <div class="fd"><label>Số tiền đóng mỗi kỳ (VNĐ) *</label><input type="text" id="monthly" inputmode="numeric" required placeholder="VD: 1.500.000" oninput="fmtMoney(this)" /></div>
           <div class="fd"><label>Ngày mua / vay</label><input type="date" id="buy" /></div>
@@ -178,125 +134,6 @@
       </form>
     </div>
   </div>
-
-  <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-    const g = id => document.getElementById(id);
-    let list = [];
-    try { list = JSON.parse(localStorage.getItem('sogop') || '[]'); if (!Array.isArray(list)) list = []; } catch(e) { list = []; }
-    let tab = 'all';
-    const store = () => { try { localStorage.setItem('sogop', JSON.stringify(list)); } catch(e) {} };
-    const curMonth = () => { const n = new Date(); return `${n.getFullYear()}-${n.getMonth()+1}`; };
-    const getCStat = x => (x.cMonth === curMonth() && x.cStat) ? x.cStat : 'no';
-
-    try {
-      const c = document.createElement('canvas'); c.width = 180; c.height = 180;
-      const x = c.getContext('2d'), gr = x.createLinearGradient(0,0,180,180);
-      gr.addColorStop(0,'#0a66ff'); gr.addColorStop(1,'#003db8');
-      x.fillStyle = gr; x.fillRect(0,0,180,180);
-      x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.font = 'bold 76px -apple-system,sans-serif'; x.fillText('₫',90,78);
-      x.font = 'bold 24px -apple-system,sans-serif'; x.fillText('TRẢ GÓP',90,140);
-      g('appIcon').href = c.toDataURL('image/png');
-    } catch(e) {}
-
-    function playAlert() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [0, 0.22, 0.44].forEach(t => {
-          const o = ctx.createOscillator(), gn = ctx.createGain();
-          o.type = 'sine'; o.frequency.value = 880;
-          gn.gain.setValueAtTime(0.3, ctx.currentTime + t);
-          gn.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + t + 0.18);
-          o.connect(gn); gn.connect(ctx.destination);
-          o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.18);
-        });
-      } catch(e) {}
-    }
-
-    function loadLogo() {
-      try {
-        const img = localStorage.getItem('sogop_logo');
-        if (img) { g('logoBox').classList.add('ok'); g('logoBox').innerHTML = `<img src="${img}" alt="Logo"/>`; }
-      } catch(e) {}
-    }
-    function pickLogo(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        const i = new Image();
-        i.onload = () => {
-          const c = document.createElement('canvas'), s = Math.min(160/i.width, 160/i.height, 1);
-          c.width = i.width*s; c.height = i.height*s;
-          c.getContext('2d').drawImage(i,0,0,c.width,c.height);
-          try { localStorage.setItem('sogop_logo', c.toDataURL('image/png')); } catch(err) {}
-          loadLogo();
-        };
-        i.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
-    }
-    function only10(el) { el.value = el.value.replace(/\D/g,'').slice(0,10); }
-    function fmtMoney(el) { const r = el.value.replace(/\D/g,''); el.value = r ? r.replace(/\B(?=(\d{3})+(?!\d))/g,'.') : ''; }
-    function toggleType() {
-      const c = g('type').value === 'Vay tiền mặt';
-      g('grp-sp').style.display = c ? 'none' : 'block';
-      g('grp-cash').style.display = c ? 'block' : 'none';
-    }
-    function daysLeft(d) {
-      const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-      const l1 = new Date(n.getFullYear(), n.getMonth()+1, 0).getDate();
-      let nx = new Date(n.getFullYear(), n.getMonth(), Math.min(d||1, l1));
-      if (nx < t) { const l2 = new Date(n.getFullYear(), n.getMonth()+2, 0).getDate(); nx = new Date(n.getFullYear(), n.getMonth()+1, Math.min(d||1, l2)); }
-      return Math.round((nx - t) / 86400000);
-    }
-    function setTab(t) { tab = t; ['all','due','done'].forEach(k => g('t-'+k).classList.toggle('on', k===t)); draw(); }
-    function setCStat(id, st) {
-      const x = list.find(i => i.id === id);
-      if (x) { x.cStat = st; x.cMonth = curMonth(); store(); draw(); }
-    }
-
-    function fmtRef(x) {
-      let s = '';
-      if (x.refName) s += x.refName;
-      if (x.refRel) s += (s ? ` (${x.refRel})` : x.refRel);
-      if (x.tel2) s += (s ? ` - ${x.tel2}` : x.tel2);
-      return s;
-    }
-
-    function draw() {
-      const k = g('q').value.toLowerCase().trim();
-      const all = list.map(x => ({ ...x, dl: daysLeft(+x.day), ok: +x.paid >= +x.total, cs: getCStat(x) }));
-      const act = all.filter(x => !x.ok);
-      const dueSoon = act.filter(x => x.dl <= 3);
-      const needCall = dueSoon.filter(x => x.cs !== 'ok');
-
-      g('s1').innerText = act.length;
-      g('s2').innerText = dueSoon.length;
-      g('s3').innerText = needCall.length;
-
-      if (needCall.length) {
-        g('alertBox').style.display = 'block';
-        const names = needCall.map(x => `<b>${x.name}</b> (${x.cs === 'tb' ? 'Thuê bao' : 'Chưa liên lạc'})`).join(', ');
-        g('alertTxt').innerHTML = `Chị Nhi đã liên hệ khách: ${names} chưa?`;
-      } else {
-        g('alertBox').style.display = 'none';
-      }
-
-      let arr = tab==='due' ? dueSoon : (tab==='done' ? all.filter(x => x.ok) : all);
-      if (k) arr = arr.filter(x => ((x.name||'')+(x.addr||'')+(x.hd||'')+(x.cty||'')+(x.tel||'')+(x.tel2||'')+(x.refName||'')).toLowerCase().includes(k));
-      arr.sort((a,b) => (a.ok - b.ok) || ((a.cs==='ok') - (b.cs==='ok')) || (a.dl - b.dl));
-
-      if (!arr.length) { g('list').innerHTML = '<div class="emp">Chưa có hợp đồng nào trong mục này.<br>Bấm <b>+ Thêm khách</b> ở góc trên để tạo mới.</div>'; return; }
-      g('list').innerHTML = arr.map(x => {
-        let cls = 'card', bg = `<span class="bg bk1">Còn ${x.dl} ngày</span>`;
-        if (x.ok) { cls+=' done'; bg='<span class="bg bg1">Đã tất toán</span>'; }
-        else if (x.dl===0) { cls+=' today'; bg='<span class="bg br1">Đóng hôm nay</span>'; }
-        else if (x.dl<=3) { cls+=' soon'; bg=`<span class="bg bo1">Còn ${x.dl} ngày</span>`; }
-        const pct = Math.min(100, Math.round((+x.paid / Math.max(1,+x.total))*100));
-        const dt = x.type==='Vay tiền mặt' ? (x.loanAmt ? `Vay ${x.loanAmt}đ` : 'Vay tiền mặt') : (x.sp ? `Mua: ${x.sp}` : 'Mua góp SP');
-        const refTxt = fmtRef(x);
-        const cstatHtml = !x.ok ? `<div class="cstat">
-          <button class="csb ${x.cs==='ok'?'on-ok':''}" onclick="setCStat('${x.id}','ok')">✅ Đã liên lạc</button>
-          <button class="csb ${x.cs==='no'?'on-no':''}" onclick="setCStat('${x.id}','no')">⏳ Chưa liên lạc</button>
-          <bu
+  <script src="./app.js"></script>
+</body>
+</html>
