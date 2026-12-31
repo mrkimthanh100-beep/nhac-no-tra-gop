@@ -3,6 +3,14 @@
   "short_name": "Sổ Trả Góp",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f2f2f7",
-  "theme_color": "#007aff"
+  "background_color": "#f4f6f9",
+  "theme_color": "#0a66ff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
